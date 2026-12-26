@@ -16,7 +16,6 @@ The project trains two deep learning intrusion detection models on clean network
 - **UNSW-NB15:** both models degrade substantially. Under FGSM, the false negative rate (FNR) rises from 0.33 to 0.54 for TabNet and from 0.26 to 0.54 for NODE.
 - **WUSTL-HDRL-2024:** both models stay almost unchanged, with accuracy of at least 0.9987 in every setting.
 - **CICIDS2017:** the models diverge sharply. Under FGSM, TabNet accuracy falls from 0.92 to 0.88, while NODE falls from 0.91 to 0.33.
-- **FGSM reduces accuracy at least as much as PGD in every case.** With the settings used, PGD can move at most 5 × 0.01 = 0.05 from its random start, so it may not use the full ε = 0.1 budget.
 - High clean accuracy does not by itself indicate robustness.
 
 ## Results
@@ -96,8 +95,6 @@ The change in attack probability is linked to failure more strongly than TabNet'
 
 All plots and text reports are in [`results/`](results/).
 
-> **Note on feature names:** in `tabnet_feature_importance_comparison.png`, the names come from the feature list before correlation filtering, while the values come from the filtered columns. Some bars are therefore labelled with the wrong feature. The magnitudes and the tables above are not affected.
-
 ## Method
 
 1. **Preprocessing:** remove identifier columns and duplicates, impute missing values, label-encode categorical features, standardise.
@@ -109,7 +106,7 @@ All plots and text reports are in [`results/`](results/).
 | Model | Implementation | Training |
 |---|---|---|
 | TabNet | `pytorch-tabnet`; `n_d = n_a = 16`, 4 steps, sparsemax | batch 512, up to 40 epochs, patience 8 |
-| NODE | `NODEClassifier`: feed-forward network with 3 blocks of Linear(64), BatchNorm, ReLU and Dropout(0.5) | Adam, learning rate 0.001, weight decay 1e-4, batch 1024, up to 40 epochs, patience 8 |
+| NODE | `NODEClassifier` in `common/model_training.py` | Adam, learning rate 0.001, weight decay 1e-4, batch 1024, up to 40 epochs, patience 8 |
 
 | Attack | ε | Step size α | Iterations |
 |---|---:|---:|---:|

@@ -133,6 +133,7 @@ All plots and text reports are in [`results/`](results/).
 │   └── utils.py
 ├── dataset1/data/           # UNSW-NB15
 ├── dataset2/data/           # WUSTL-HDRL-2024
+├── dataset3/data/           # CICIDS2017 (zipped)
 └── results/
     └── dataset1|2|3/        # baseline/, adversarial/, comparison/, analysis_summary.txt
 ```
@@ -147,16 +148,22 @@ source .venv/bin/activate
 pip install -r REQUIREMENTS.txt
 ```
 
-Two datasets have files that are not in this repository. Download them from their providers and place them here:
+The datasets go in these paths:
 
 | Dataset | Path | In repository |
 |---|---|---|
 | UNSW-NB15 | `dataset1/data/UNSW_NB15_training-set.csv` | Yes |
-| UNSW-NB15 | `dataset1/data/UNSW_NB15_testing-set.csv` | No |
+| UNSW-NB15 | `dataset1/data/UNSW_NB15_testing-set.csv` | No, download it from the provider |
 | WUSTL-HDRL-2024 | `dataset2/data/wustl_hdrl_2024.csv` | Yes |
-| CICIDS2017 | `dataset3/data/MachineLearningCVE/*.csv` | No |
+| CICIDS2017 | `dataset3/data/MachineLearningCVE/*.csv` | Yes, as `.zip` files |
 
-CICIDS2017 is sampled down to 200,000 rows.
+Unzip CICIDS2017 before the first run:
+
+```bash
+unzip 'dataset3/data/MachineLearningCVE/*.zip' -d dataset3/data/MachineLearningCVE
+```
+
+The pipeline samples CICIDS2017 down to 200,000 rows. The data comes from the [Canadian Institute for Cybersecurity](https://www.unb.ca/cic/datasets/ids-2017.html). If you use it, cite: I. Sharafaldin, A. H. Lashkari and A. A. Ghorbani, "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization", ICISSP, 2018.
 
 ```bash
 python run_all.py            # TabNet and NODE

@@ -1,5 +1,4 @@
-# Datasets (leading slash: do not hide results/dataset3)
-/dataset3/
+# Raw datasets (dataset3 is committed as .zip files)
 *.csv
 *.pcap
 

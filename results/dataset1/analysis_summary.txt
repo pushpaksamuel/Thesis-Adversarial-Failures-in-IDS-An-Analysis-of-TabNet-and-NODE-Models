@@ -1,0 +1,17 @@
+Dataset: UNSW-NB15
+Analysis based on plotted summary metrics only:
+- accuracy
+- false_negative_rate
+- misclassification_rate
+- avg_confidence
+- confidence_degradation
+
+Baseline (per model):
+- TabNet: accuracy=0.8225, fnr=0.3251, misclassification=0.1775, confidence=0.9044
+- NODE: accuracy=0.8513, fnr=0.2575, misclassification=0.1487, confidence=0.9211
+
+Adversarial impact (per attack/model):
+- FGSM | TabNet: accuracy=0.6823, fnr=0.5409, misclassification=0.3177, confidence=0.8751, confidence_degradation=0.0293
+- FGSM | NODE: accuracy=0.6727, fnr=0.5391, misclassification=0.3273, confidence=0.8994, confidence_degradation=0.0217
+- PGD | TabNet: accuracy=0.7457, fnr=0.4524, misclassification=0.2543, confidence=0.8847, confidence_degradation=0.0197
+- PGD | NODE: accuracy=0.7481, fnr=0.4209, misclassification=0.2519, confidence=0.9046, confidence_degradation=0.0165

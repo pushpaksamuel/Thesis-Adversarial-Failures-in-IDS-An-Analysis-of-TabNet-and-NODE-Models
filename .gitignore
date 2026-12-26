@@ -1,3 +1,16 @@
-dataset3/
+# Datasets (leading slash: do not hide results/dataset3)
+/dataset3/
 *.csv
 *.pcap
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+._*
+
+# Local archives
+results.zip

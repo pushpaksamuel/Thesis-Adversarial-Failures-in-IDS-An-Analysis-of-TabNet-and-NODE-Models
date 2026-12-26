@@ -1,0 +1,22 @@
+INTERNAL BEHAVIOR ANALYSIS
+================================================================================
+
+Dataset: MachineLearningCVE
+Attack: PGD
+Date: 2026-05-25 16:50:33
+
+Measurements used:
+1. Feature importance shifts
+2. Decision pattern changes
+3. Confidence variation
+4. Internal behavior deviations
+
+Verdict:
+- TabNet Feature Shift: baseline=0.898214, adversarial=0.839170, change=0.078159, failure_link=0.108498
+- TabNet Confidence: baseline=0.176436, adversarial=0.204733, change=-0.028297, failure_link=-0.242727
+- NODE Confidence: baseline=0.270167, adversarial=0.465190, change=-0.195023, failure_link=-0.776241
+- NODE Behavior Deviation: baseline=0.837982, adversarial=0.734551, change=0.103431, failure_link=-0.776241
+
+Conclusion:
+These internal behavior changes show how adversarial inputs alter attention, confidence, and model stability.
+The failure link values indicate whether the behavior change is associated with detection errors.

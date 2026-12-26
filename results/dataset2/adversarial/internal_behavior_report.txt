@@ -1,0 +1,22 @@
+INTERNAL BEHAVIOR ANALYSIS
+================================================================================
+
+Dataset: WUSTL_HDRL_2024
+Attack: PGD
+Date: 2026-05-25 16:43:19
+
+Measurements used:
+1. Feature importance shifts
+2. Decision pattern changes
+3. Confidence variation
+4. Internal behavior deviations
+
+Verdict:
+- TabNet Feature Shift: baseline=1.725293, adversarial=1.620802, change=0.104492, failure_link=0.010166
+- TabNet Confidence: baseline=0.086733, adversarial=0.087501, change=-0.000768, failure_link=-0.010167
+- NODE Confidence: baseline=0.086388, adversarial=0.086629, change=-0.000240, failure_link=-0.024901
+- NODE Behavior Deviation: baseline=0.997831, adversarial=0.997494, change=0.000337, failure_link=-0.024901
+
+Conclusion:
+These internal behavior changes show how adversarial inputs alter attention, confidence, and model stability.
+The failure link values indicate whether the behavior change is associated with detection errors.

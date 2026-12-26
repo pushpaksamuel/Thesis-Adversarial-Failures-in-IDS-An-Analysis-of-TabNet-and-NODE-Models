@@ -1,0 +1,17 @@
+Dataset: WUSTL_HDRL_2024
+Analysis based on plotted summary metrics only:
+- accuracy
+- false_negative_rate
+- misclassification_rate
+- avg_confidence
+- confidence_degradation
+
+Baseline (per model):
+- TabNet: accuracy=0.9990, fnr=0.0029, misclassification=0.0010, confidence=0.9980
+- NODE: accuracy=0.9989, fnr=0.0025, misclassification=0.0011, confidence=0.9978
+
+Adversarial impact (per attack/model):
+- FGSM | TabNet: accuracy=0.9989, fnr=0.0033, misclassification=0.0011, confidence=0.9962, confidence_degradation=0.0018
+- FGSM | NODE: accuracy=0.9987, fnr=0.0025, misclassification=0.0013, confidence=0.9970, confidence_degradation=0.0008
+- PGD | TabNet: accuracy=0.9990, fnr=0.0029, misclassification=0.0010, confidence=0.9972, confidence_degradation=0.0008
+- PGD | NODE: accuracy=0.9987, fnr=0.0025, misclassification=0.0013, confidence=0.9975, confidence_degradation=0.0003

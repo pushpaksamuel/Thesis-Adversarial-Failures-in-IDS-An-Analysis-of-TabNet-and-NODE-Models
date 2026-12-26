@@ -1,0 +1,17 @@
+Dataset: MachineLearningCVE
+Analysis based on plotted summary metrics only:
+- accuracy
+- false_negative_rate
+- misclassification_rate
+- avg_confidence
+- confidence_degradation
+
+Baseline (per model):
+- TabNet: accuracy=0.9249, fnr=0.4103, misclassification=0.0751, confidence=0.9217
+- NODE: accuracy=0.9124, fnr=0.3151, misclassification=0.0876, confidence=0.8380
+
+Adversarial impact (per attack/model):
+- FGSM | TabNet: accuracy=0.8790, fnr=0.4295, misclassification=0.1210, confidence=0.8743, confidence_degradation=0.0474
+- FGSM | NODE: accuracy=0.3259, fnr=0.4198, misclassification=0.6741, confidence=0.7456, confidence_degradation=0.0924
+- PGD | TabNet: accuracy=0.8942, fnr=0.4261, misclassification=0.1058, confidence=0.8991, confidence_degradation=0.0225
+- PGD | NODE: accuracy=0.4218, fnr=0.3894, misclassification=0.5782, confidence=0.7346, confidence_degradation=0.1034

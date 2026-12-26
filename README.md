@@ -2,6 +2,8 @@
 
 Code and results for the bachelor's thesis by **Pushpak Samuel Kumar Pedapati** and **Lohitha Naga Gayathri Yarram**, Blekinge Institute of Technology (BTH), June 2026. Supervisor: Dr. Milena Angelova.
 
+**Publication:** [Read the thesis on DiVA](https://bth.diva-portal.org/smash/record.jsf?pid=diva2%3A2085457)
+
 The project trains two deep learning intrusion detection models on clean network traffic, attacks them with FGSM and PGD, and measures both the loss in detection performance and the changes in internal model behaviour.
 
 **Research questions**
@@ -119,6 +121,7 @@ All plots and text reports are in [`results/`](results/).
 ```text
 ├── run_all.py               # Entry point and experiment configuration
 ├── REQUIREMENTS.txt
+├── LICENSE
 ├── common/
 │   ├── pipeline_runner.py   # End-to-end pipeline
 │   ├── preprocessing.py     # Cleaning, encoding, scaling, L1 prefilter
@@ -181,6 +184,11 @@ This work is intended for defensive and educational use.
   title  = {Adversarial Robustness Evaluation and Internal Failure Analysis of TabNet and NODE Intrusion Detection Models},
   school = {Blekinge Institute of Technology},
   type   = {Bachelor's thesis},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://bth.diva-portal.org/smash/record.jsf?pid=diva2%3A2085457}
 }
 ```
+
+## License
+
+The code is released under the [MIT License](LICENSE). The datasets are not covered by it and remain subject to their providers' terms.
